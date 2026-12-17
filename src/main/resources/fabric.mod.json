@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "trollmod",
+  "version": "1.0.0",
+  "name": "TrollMod Anti-Ghosting Fix",
+  "description": "Fabric mod for Minecraft 1.21.11",
+  "authors": ["Developer"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {},
+  "mixins": ["trollmod.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
