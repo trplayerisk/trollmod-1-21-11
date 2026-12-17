@@ -17,13 +17,20 @@ public class InGameHudMixin {
         MinecraftClient client = MinecraftClient.getInstance();
         TrollState.updateClientState(client);
 
-        if (TrollState.hasStarted && client.textRenderer != null) {
-            String line1 = "TrollMod v1 [Anti-Ghosting: ON]";
-            String line2 = "En yakin: " + TrollState.entityDistance + "m | Hedef: " + TrollState.visibleTargets + " | Ghost fix: " + TrollState.hiddenOrGhostEntities;
+        if (TrollState.hasStarted && TrollState.stalkerActive && client.textRenderer != null) {
+            int width = client.getWindow().getScaledWidth();
+            int height = client.getWindow().getScaledHeight();
 
-            context.fill(6, 6, 255, 30, 0x90000000);
-            context.drawTextWithShadow(client.textRenderer, line1, 10, 9, 0xFF55FF55);
-            context.drawTextWithShadow(client.textRenderer, line2, 10, 19, 0xFFFFFFFF);
+            String statusLine = (int) Math.round(TrollState.entityDistance) + " blocks | " + TrollState.stalkTimerSeconds + "s";
+
+            context.fill(0, 0, width, 26, 0x88550000);
+            context.fill(0, height - 36, width, height, 0x88550000);
+
+            int titleX = (width - client.textRenderer.getWidth(TrollState.alertText)) / 2;
+            context.drawTextWithShadow(client.textRenderer, TrollState.alertText, titleX, height / 2 - 28, 0xFFFF2222);
+
+            int subX = (width - client.textRenderer.getWidth(statusLine)) / 2;
+            context.drawTextWithShadow(client.textRenderer, statusLine, subX, height - 22, 0xFFFFAAAA);
         }
     }
 }
